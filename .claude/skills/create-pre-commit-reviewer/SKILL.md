@@ -8,9 +8,9 @@ description: 커밋 게이트 리뷰어 에이전트를 새로 만들 때 쓴다
 사용자에게 정의를 묻고 확인받아 두 파일을 만든다.
 
 - 에이전트 정의: `.claude/agents/pre-commit/{이름}.md`
-- 게이트 설정: `.claude/hooks/code-review/reviewers/{이름}/config.json`
+- 게이트 설정: `.claude/hooks/pre-commit-review/reviewers/{이름}/config.json`
 
-게이트(`.claude/hooks/code-review/index.mjs`)는 두 파일을 아래처럼 다룬다.
+게이트(`.claude/hooks/pre-commit-review/`)는 두 파일을 아래처럼 다룬다.
 
 - 이름이 `-reviewer` 로 끝나야 한다.
 - 정의에 `tools` 가 있어야 하고, `*`, Edit, Write, MultiEdit, NotebookEdit 는 줄 수 없다.
@@ -40,7 +40,7 @@ description: 커밋 게이트 리뷰어 에이전트를 새로 만들 때 쓴다
 
 ```sh
 node --input-type=module -e '
-import { parseReviewer } from "./.claude/hooks/code-review/index.mjs";
+import { parseReviewer } from "./.claude/hooks/pre-commit-review/lib/shared.mjs";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 const config = JSON.parse(process.argv[1]);
@@ -133,5 +133,5 @@ VERDICT: ASK
 
 1. 정의 초안과 설정 초안을 사용자에게 보여 주고 승인을 받는다.
 2. 정의 파일을 먼저 쓰고 설정 파일을 쓴다. 설정이 먼저 생기면 정의가 없어 게이트가 실패한다.
-3. `node --test .claude/hooks/code-review/*.test.mjs` 를 실행해 게이트 테스트가 통과하는지 본다.
+3. `pnpm exec vitest run` 을 실행해 게이트 테스트가 통과하는지 본다.
 4. 만든 두 파일 경로를 보고하고 끝낸다. 커밋은 사용자가 지시하면 한다.

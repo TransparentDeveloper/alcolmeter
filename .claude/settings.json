@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/code-review/index.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-review/hooks/pre-tool-use.mjs\""
           }
         ]
       }
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/code-review/index.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-review/hooks/subagent-start.mjs\""
           }
         ]
       }
@@ -26,7 +26,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/code-review/index.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre-commit-review/hooks/subagent-stop.mjs\""
           }
         ]
       }

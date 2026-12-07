@@ -10,6 +10,9 @@
     "prepare": "node .githooks/setup.mjs",
     "dev": "pnpm -F @alcolmeter/articles dev",
     "build": "pnpm -r build",
-    "test": "node --test apps/articles/scripts/*.test.mjs apps/articles/src/lib/*.test.ts .claude/hooks/code-review/*.test.mjs"
+    "test": "node --test apps/articles/scripts/*.test.mjs apps/articles/src/lib/*.test.ts && vitest run"
+  },
+  "devDependencies": {
+    "vitest": "4.1.12"
   }
 }
