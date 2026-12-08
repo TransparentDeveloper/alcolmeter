@@ -1,4 +1,5 @@
 // 테스트용 임시 git 레포. 리뷰어 셋(be, md, time)의 설정과 에이전트 정의를 넣고 첫 커밋까지 만든다.
+// md-reviewer 의 정의는 실제 레포처럼 .claude/agents/ 의 하위 폴더에 둔다.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,6 +13,11 @@ export const REVIEWERS = {
   "time-reviewer": { content: ["Date\\.now\\("] },
 };
 export { VERDICTS };
+
+// 리뷰어 에이전트 정의의 위치. 적지 않은 리뷰어는 .claude/agents/ 바로 아래에 둔다.
+export const AGENT_FILES = {
+  "md-reviewer": ".claude/agents/common-reviewer/md-reviewer.md",
+};
 
 const temps = [];
 
@@ -47,7 +53,7 @@ export function repo() {
     );
     write(
       root,
-      `.claude/agents/${agent}.md`,
+      AGENT_FILES[agent] ?? `.claude/agents/${agent}.md`,
       agentDoc(agent, "Read, Grep, Bash"),
     );
   }

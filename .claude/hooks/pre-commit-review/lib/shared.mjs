@@ -135,6 +135,37 @@ function frontmatterList(text, key) {
     : null;
 }
 
+// 에이전트 정의는 .claude/agents/ 바로 아래나 그 하위 폴더에 둔다. 경로는 root 기준 상대 경로로 돌려준다.
+// 같은 이름의 정의가 둘 이상이면 어느 것이 쓰일지 알 수 없으므로 오류다.
+export function findAgent(root, agent) {
+  const name = `${agent}.md`;
+  const found = [];
+  const walk = (rel) => {
+    const dir = path.join(root, rel);
+    if (!existsSync(dir)) {
+      return;
+    }
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const child = `${rel}/${e.name}`;
+      if (e.isDirectory()) {
+        walk(child);
+      } else if (e.isFile() && e.name === name) {
+        found.push(child);
+      }
+    }
+  };
+  walk(AGENTS);
+  if (found.length === 0) {
+    throw new Error(`${agent}: ${AGENTS}/ 아래에 ${name} 가 없다`);
+  }
+  if (found.length > 1) {
+    throw new Error(
+      `${agent}: 에이전트 정의가 여러 곳에 있다: ${found.sort().join(", ")}`,
+    );
+  }
+  return found[0];
+}
+
 // 리뷰어는 이름이 -reviewer 로 끝나고, 프로젝트 에이전트 정의에 쓰기 도구가 없어야 한다.
 // tools 를 비우면 모든 도구를 받으므로 비워 둘 수 없다.
 export function checkAgent(root, agent) {
@@ -143,20 +174,20 @@ export function checkAgent(root, agent) {
       `${REVIEWERS}/${agent}: 리뷰어 이름은 ${SUFFIX} 로 끝나야 한다`,
     );
   }
-  const file = path.join(root, AGENTS, `${agent}.md`);
-  if (!existsSync(file)) {
-    throw new Error(`${agent}: ${AGENTS}/${agent}.md 가 없다`);
-  }
-  const tools = frontmatterList(readFileSync(file, "utf8"), "tools");
+  const rel = findAgent(root, agent);
+  const tools = frontmatterList(
+    readFileSync(path.join(root, rel), "utf8"),
+    "tools",
+  );
   if (!tools) {
     throw new Error(
-      `${AGENTS}/${agent}.md: tools 를 적어야 한다. 없으면 쓰기 도구까지 모두 받는다`,
+      `${rel}: tools 를 적어야 한다. 없으면 쓰기 도구까지 모두 받는다`,
     );
   }
   const bad = tools.filter((t) => t === "*" || WRITE_TOOLS.has(t));
   if (bad.length > 0) {
     throw new Error(
-      `${AGENTS}/${agent}.md: 리뷰어에게 쓰기 도구를 줄 수 없다: ${bad.join(", ")}`,
+      `${rel}: 리뷰어에게 쓰기 도구를 줄 수 없다: ${bad.join(", ")}`,
     );
   }
 }

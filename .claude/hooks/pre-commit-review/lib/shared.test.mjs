@@ -5,9 +5,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { checkAgent, parseReviewer, reviewStatus } from "./shared.mjs";
+import {
+  checkAgent,
+  findAgent,
+  parseReviewer,
+  reviewStatus,
+} from "./shared.mjs";
 import { random } from "./test-random.mjs";
 import {
+  AGENT_FILES,
   agentDoc,
   cleanTemps,
   git,
@@ -176,6 +182,71 @@ describe("리뷰어 에이전트 검사(checkAgent)", () => {
   it("읽기 도구만 주면 통과한다", () => {
     const root = repo();
     expect(() => checkAgent(root, "be-reviewer")).not.toThrow();
+  });
+
+  it("하위 폴더에 둔 정의도 찾는다", () => {
+    const root = repo();
+    expect(findAgent(root, "md-reviewer")).toBe(AGENT_FILES["md-reviewer"]);
+    expect(findAgent(root, "be-reviewer")).toBe(
+      ".claude/agents/be-reviewer.md",
+    );
+    expect(() => checkAgent(root, "md-reviewer")).not.toThrow();
+    write(
+      root,
+      ".claude/agents/a/b/d-reviewer.md",
+      agentDoc("d-reviewer", "Read"),
+    );
+    expect(findAgent(root, "d-reviewer")).toBe(
+      ".claude/agents/a/b/d-reviewer.md",
+    );
+  });
+
+  it("하위 폴더의 정의에서 난 오류는 실제 경로로 알린다", () => {
+    const root = repo();
+    write(
+      root,
+      ".claude/agents/common-reviewer/e-reviewer.md",
+      agentDoc("e-reviewer", "Read, Write"),
+    );
+    expect(() => checkAgent(root, "e-reviewer")).toThrow(
+      ".claude/agents/common-reviewer/e-reviewer.md: 리뷰어에게 쓰기 도구를 줄 수 없다: Write",
+    );
+  });
+
+  it("같은 이름의 정의가 둘 이상이면 오류다", () => {
+    const root = repo();
+    write(
+      root,
+      ".claude/agents/md-reviewer.md",
+      agentDoc("md-reviewer", "Read"),
+    );
+    expect(() => checkAgent(root, "md-reviewer")).toThrow(
+      "md-reviewer: 에이전트 정의가 여러 곳에 있다: .claude/agents/common-reviewer/md-reviewer.md, .claude/agents/md-reviewer.md",
+    );
+    write(
+      root,
+      ".claude/agents/x/be-reviewer.md",
+      agentDoc("be-reviewer", "Read"),
+    );
+    write(
+      root,
+      ".claude/agents/y/be-reviewer.md",
+      agentDoc("be-reviewer", "Read"),
+    );
+    expect(() => findAgent(root, "be-reviewer")).toThrow(
+      "에이전트 정의가 여러 곳에 있다",
+    );
+  });
+
+  it("이름이 겹치는 정의가 있으면 리뷰 상태를 구하지 못한다", () => {
+    const root = repo();
+    write(
+      root,
+      ".claude/agents/other/time-reviewer.md",
+      agentDoc("time-reviewer", "Read"),
+    );
+    stage(root, { "README.md": "x\n" });
+    expect(() => reviewStatus(root)).toThrow("여러 곳에 있다");
   });
 });
 
