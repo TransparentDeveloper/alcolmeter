@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 const REVIEWERS = ".claude/hooks/pre-commit-review/reviewers";
 export const VERDICTS = ".claude/hooks/pre-commit-review/verdict";
 export const PENDING = ".pending.json";
-const AGENTS = ".claude/agents/pre-commit";
+const AGENTS = ".claude/agents";
 export const SUFFIX = "-reviewer";
 export const PASS = "PASS";
 export const REJECT = "FAIL";

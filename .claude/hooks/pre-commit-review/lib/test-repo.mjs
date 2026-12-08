@@ -47,7 +47,7 @@ export function repo() {
     );
     write(
       root,
-      `.claude/agents/pre-commit/${agent}.md`,
+      `.claude/agents/${agent}.md`,
       agentDoc(agent, "Read, Grep, Bash"),
     );
   }

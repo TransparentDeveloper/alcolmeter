@@ -123,19 +123,19 @@ describe("리뷰어 에이전트 검사(checkAgent)", () => {
     const root = repo();
     write(
       root,
-      ".claude/agents/pre-commit/w-reviewer.md",
+      ".claude/agents/w-reviewer.md",
       agentDoc("w-reviewer", "Read, Edit"),
     );
     expect(() => checkAgent(root, "w-reviewer")).toThrow("Edit");
     write(
       root,
-      ".claude/agents/pre-commit/l-reviewer.md",
+      ".claude/agents/l-reviewer.md",
       "---\nname: l-reviewer\ntools:\n  - Read\n  - Write\n---\n",
     );
     expect(() => checkAgent(root, "l-reviewer")).toThrow("Write");
     write(
       root,
-      ".claude/agents/pre-commit/n-reviewer.md",
+      ".claude/agents/n-reviewer.md",
       "---\nname: n-reviewer\n---\n",
     );
     expect(() => checkAgent(root, "n-reviewer")).toThrow("tools");
@@ -145,7 +145,7 @@ describe("리뷰어 에이전트 검사(checkAgent)", () => {
     const root = repo();
     write(
       root,
-      ".claude/agents/pre-commit/s-reviewer.md",
+      ".claude/agents/s-reviewer.md",
       agentDoc("s-reviewer", "*"),
     );
     expect(() => checkAgent(root, "s-reviewer")).toThrow(
@@ -157,7 +157,7 @@ describe("리뷰어 에이전트 검사(checkAgent)", () => {
     const root = repo();
     write(
       root,
-      ".claude/agents/pre-commit/q-reviewer.md",
+      ".claude/agents/q-reviewer.md",
       agentDoc("q-reviewer", `"Read", 'Edit'`),
     );
     expect(() => checkAgent(root, "q-reviewer")).toThrow(
@@ -165,7 +165,7 @@ describe("리뷰어 에이전트 검사(checkAgent)", () => {
     );
     write(
       root,
-      ".claude/agents/pre-commit/b-reviewer.md",
+      ".claude/agents/b-reviewer.md",
       `---\nname: b-reviewer\ntools:\n  - "Read"\n  - 'MultiEdit'\n---\n`,
     );
     expect(() => checkAgent(root, "b-reviewer")).toThrow(

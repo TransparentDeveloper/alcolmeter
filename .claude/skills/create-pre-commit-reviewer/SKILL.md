@@ -7,7 +7,7 @@ description: 커밋 게이트 리뷰어 에이전트를 새로 만들 때 쓴다
 
 사용자에게 정의를 묻고 확인받아 두 파일을 만든다.
 
-- 에이전트 정의: `.claude/agents/pre-commit/{이름}.md`
+- 에이전트 정의: `.claude/agents/{이름}.md`
 - 게이트 설정: `.claude/hooks/pre-commit-review/reviewers/{이름}/config.json`
 
 게이트(`.claude/hooks/pre-commit-review/`)는 두 파일을 아래처럼 다룬다.
@@ -21,7 +21,7 @@ description: 커밋 게이트 리뷰어 에이전트를 새로 만들 때 쓴다
 
 아래를 하나씩 묻는다. 사용자가 답하지 않은 항목을 짐작으로 채우지 않는다.
 
-1. 이름: `-reviewer` 로 끝나는 이름. 기존 `.claude/agents/pre-commit/` 의 이름과 겹치지 않아야 한다.
+1. 이름: `-reviewer` 로 끝나는 이름. 기존 `.claude/agents/` 의 이름과 겹치지 않아야 한다.
 2. 판단하는 것: 리뷰어가 보는 관점. 항목별로 받는다.
 3. 판단하지 않는 것: 다른 관점으로 번지지 않게 보지 않을 것을 받는다.
 4. 참고 문서: 리뷰어가 작업 전에 읽을 문서 경로. 없어도 된다.
