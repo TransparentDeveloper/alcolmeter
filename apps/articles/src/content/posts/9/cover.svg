@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350">
+<defs>
+<clipPath id="v1"><path d="M800 175H920A20 20 0 0 1 940 195V400C940 490 1080 490 1080 580V1125A50 50 0 0 1 1030 1175H690A50 50 0 0 1 640 1125V580C640 490 780 490 780 400V195A20 20 0 0 1 800 175Z"/></clipPath>
+<clipPath id="l1"><path d="M672 640H1048V1123A20 20 0 0 1 1028 1143H692A20 20 0 0 1 672 1123Z"/></clipPath>
+<clipPath id="v2"><path d="M1480 175H1600A20 20 0 0 1 1620 195V400C1620 490 1760 490 1760 580V1125A50 50 0 0 1 1710 1175H1370A50 50 0 0 1 1320 1125V580C1320 490 1460 490 1460 400V195A20 20 0 0 1 1480 175Z"/></clipPath>
+<clipPath id="l2"><path d="M1352 640H1728V1123A20 20 0 0 1 1708 1143H1372A20 20 0 0 1 1352 1123Z"/></clipPath>
+</defs>
+<rect width="2400" height="1350" fill="#F7E4C7"/>
+<g clip-path="url(#v1)"><rect x="-10" y="-10" width="5000" height="5000" fill="#D5E0E1"/><path transform="translate(-66 -66)" fill-rule="evenodd" fill="#AFC0C3" d="M-5000 -5000H9000V9000H-5000ZM800 175H920A20 20 0 0 1 940 195V400C940 490 1080 490 1080 580V1125A50 50 0 0 1 1030 1175H690A50 50 0 0 1 640 1125V580C640 490 780 490 780 400V195A20 20 0 0 1 800 175Z"/></g>
+<g clip-path="url(#l1)"><rect x="-10" y="-10" width="5000" height="5000" fill="#E3AA58"/><path transform="translate(-56 -56)" fill-rule="evenodd" fill="#B8711A" d="M-5000 -5000H9000V9000H-5000ZM672 640H1048V1123A20 20 0 0 1 1028 1143H692A20 20 0 0 1 672 1123Z"/></g>
+<g fill="#FBF8F1">
+<ellipse cx="715" cy="672" rx="34" ry="26" transform="rotate(-15 715 672)"/>
+<ellipse cx="795" cy="668" rx="28" ry="22" transform="rotate(20 795 668)"/>
+<ellipse cx="870" cy="676" rx="34" ry="26" transform="rotate(5 870 676)"/>
+<ellipse cx="950" cy="668" rx="28" ry="22" transform="rotate(-20 950 668)"/>
+<circle cx="984" cy="656" r="13"/>
+<ellipse cx="1010" cy="690" rx="22" ry="18"/>
+<ellipse cx="750" cy="725" rx="22" ry="18"/>
+<ellipse cx="835" cy="728" rx="28" ry="22" transform="rotate(-10 835 728)"/>
+<circle cx="870" cy="722" r="13"/>
+<ellipse cx="920" cy="725" rx="22" ry="18"/>
+<ellipse cx="990" cy="745" rx="22" ry="18"/>
+</g>
+<g clip-path="url(#v2)"><rect x="-10" y="-10" width="5000" height="5000" fill="#D5E0E1"/><path transform="translate(-66 -66)" fill-rule="evenodd" fill="#AFC0C3" d="M-5000 -5000H9000V9000H-5000ZM1480 175H1600A20 20 0 0 1 1620 195V400C1620 490 1760 490 1760 580V1125A50 50 0 0 1 1710 1175H1370A50 50 0 0 1 1320 1125V580C1320 490 1460 490 1460 400V195A20 20 0 0 1 1480 175Z"/></g>
+<g clip-path="url(#l2)"><rect x="-10" y="-10" width="5000" height="5000" fill="#E3AA58"/><path transform="translate(-56 -56)" fill-rule="evenodd" fill="#B8711A" d="M-5000 -5000H9000V9000H-5000ZM1352 640H1728V1123A20 20 0 0 1 1708 1143H1372A20 20 0 0 1 1352 1123Z"/></g>
+<g fill="#FBF8F1">
+<ellipse cx="1395" cy="1113" rx="34" ry="26" transform="rotate(10 1395 1113)"/>
+<ellipse cx="1478" cy="1117" rx="28" ry="22" transform="rotate(-10 1478 1117)"/>
+<ellipse cx="1560" cy="1112" rx="34" ry="26" transform="rotate(-5 1560 1112)"/>
+<ellipse cx="1645" cy="1117" rx="28" ry="22" transform="rotate(15 1645 1117)"/>
+<ellipse cx="1700" cy="1110" rx="22" ry="18"/>
+<ellipse cx="1430" cy="1062" rx="22" ry="18"/>
+<ellipse cx="1520" cy="1058" rx="28" ry="22" transform="rotate(15 1520 1058)"/>
+<circle cx="1485" cy="1049" r="13"/>
+<ellipse cx="1605" cy="1062" rx="22" ry="18"/>
+<ellipse cx="1680" cy="1058" rx="28" ry="22" transform="rotate(-15 1680 1058)"/>
+<circle cx="1645" cy="1067" r="13"/>
+</g>
+</svg>
