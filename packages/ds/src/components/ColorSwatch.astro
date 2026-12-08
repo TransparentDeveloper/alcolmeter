@@ -1,5 +1,5 @@
 ---
-// 이름 목록은 blog-designer/토큰.md "색 견본 색" 표와 tokens.css 의 --am-color-swatch-* 와 같아야 한다.
+// 이름 목록은 DESIGN.md 토큰 절 "색 견본 색" 표와 tokens.css 의 --am-color-swatch-* 와 같아야 한다.
 const swatchColors = ['pale-yellow', 'dark-brown', 'black'] as const;
 type SwatchColor = (typeof swatchColors)[number];
 
@@ -38,7 +38,7 @@ if (label === '') {
     margin-inline-end: var(--am-dimension-x1);
     border: 1px solid var(--am-color-stroke-neutral-muted);
     border-radius: var(--am-radius-full);
-    /* 0.39em 은 Paperlogy 글자 상자의 세로 가운데다(blog-designer/컴포넌트.md ColorSwatch). middle 은 라틴 x-height 기준이라 쓰지 않는다. */
+    /* 0.39em 은 Paperlogy 글자 상자의 세로 가운데다(DESIGN.md 컴포넌트 절 ColorSwatch). middle 은 라틴 x-height 기준이라 쓰지 않는다. */
     vertical-align: calc(0.39em - var(--am-dimension-x3) / 2);
     /* 강제 색 모드에서 칠이 지워져 빈 고리만 남지 않게 원에만 준다. */
     forced-color-adjust: none;

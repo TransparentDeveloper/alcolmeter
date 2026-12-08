@@ -6,13 +6,18 @@
 
 ## 에이전트
 
-- 정의는 `.claude/agents/{에이전트 이름}.md` 에 있다.
-- `.claude/docs/{에이전트 이름}/` 은 그 에이전트가 자료를 정리하는 공간이다.
+- 정의는 `.claude/agents/{에이전트 이름}.md` 또는 `.claude/agents/worker/{에이전트 이름}.md` 에 있다.
+- 메인 에이전트는 구현, 디자인 확인, 자료 찾기, 웹 검색을 직접 하지 않고 worker 에이전트(coder, designer, finder, web-searcher)에게 맡긴다. 메인 에이전트가 직접 하는 일은 일 나누기와 결과 취합, 규칙 문서(`DESIGN.md`, `ARCHITECTURE.md`)의 결정, 커밋과 커밋 게이트 리뷰어 호출이다.
+- 규칙 문서를 실제로 고치는 일은 coder 가 메인 에이전트의 지시로 한다.
+- 디자인 규칙은 루트 `DESIGN.md` 에 있다.
 - GitHub 이슈를 만들거나 고치거나 닫을 때는 직접 하지 않고 github-issue-manager 에게 맡긴다.
 - 규칙을 바꾸면 규칙 문서를 바로 고치고, 결정 이유는 커밋 메시지에 남긴다. 결정 기록 문서는 따로 두지 않는다.
 
 | 에이전트 | 맡는 일 |
 | --- | --- |
-| blog-designer | 디자인 시스템, 화면·컴포넌트 디자인 리뷰, 서비스 화면 문구 |
-| illustrator | 일러스트 기준, 표지·본문 일러스트 제작 |
+| designer | 작업이 디자인 원칙에 맞는지 확인(읽기 전용) |
+| coder | 지시된 작업을 워크트리에서 구현 |
+| finder | 질문에 답할 자료 찾기 |
+| web-searcher | 웹 검색 결과 보고(읽기 전용) |
+| article-illustrator | 일러스트 기준, 아티클 표지·본문 일러스트 제작 |
 | github-issue-manager | GitHub 이슈 작성·수정·닫기, 이슈 분류와 본문 형식 규칙 |

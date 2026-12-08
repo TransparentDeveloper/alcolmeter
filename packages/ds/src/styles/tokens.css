@@ -1,4 +1,4 @@
-/* 값의 원본은 .claude/docs/blog-designer/토큰.md, 글꼴.md 다. 여기만 고치지 말고 문서를 먼저 고친다. */
+/* 값의 원본은 DESIGN.md 의 토큰 절, 글꼴 절이다. 여기만 고치지 말고 문서를 먼저 고친다. */
 :root {
   --am-color-palette-gray-00: #ffffff;
   --am-color-palette-gray-50: #faf8f5;
@@ -100,7 +100,7 @@
   --am-line-height-t5: 2.375rem;
   --am-line-height-t6: 2.875rem;
 
-  /* 텍스트 스타일은 font 단축 속성 값이다. 색은 글꼴.md 표의 색 토큰을 함께 지정한다. */
+  /* 텍스트 스타일은 font 단축 속성 값이다. 색은 DESIGN.md 글꼴 절 표의 색 토큰을 함께 지정한다. */
   --am-text-style-article-title: var(--am-font-weight-bold) var(--am-font-size-t5) / var(--am-line-height-t5) var(--am-font-family);
   --am-text-style-article-heading-2: var(--am-font-weight-bold) var(--am-font-size-t4) / var(--am-line-height-t4) var(--am-font-family);
   --am-text-style-article-heading-3: var(--am-font-weight-bold) var(--am-font-size-t2) / var(--am-line-height-t2) var(--am-font-family);
@@ -113,7 +113,7 @@
   --am-text-style-card-summary: var(--am-font-weight-medium) var(--am-font-size-t1) / var(--am-line-height-t1) var(--am-font-family);
 }
 
-/* 미디어 쿼리에는 변수를 못 쓴다. 중단점 md 768px, lg 1024px 는 토큰.md 레이아웃 값이다. */
+/* 미디어 쿼리에는 변수를 못 쓴다. 중단점 md 768px, lg 1024px 는 DESIGN.md 토큰 절 레이아웃 값이다. */
 @media (min-width: 768px) {
   :root {
     --am-dimension-gutter: var(--am-dimension-x6);
