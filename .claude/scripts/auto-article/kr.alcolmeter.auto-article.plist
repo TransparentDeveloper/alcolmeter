@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 설치 방법은 같은 폴더의 README.md. launchd 는 ~ 를 풀지 않으므로 경로는 절대 경로로 쓴다. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>kr.alcolmeter.auto-article</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/yunshin/projects/github/alcolmeter/.claude/scripts/auto-article/run.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>4</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/yunshin/projects/github/alcolmeter</string>
+  <key>StandardOutPath</key>
+  <string>/Users/yunshin/Library/Logs/alcolmeter/launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/yunshin/Library/Logs/alcolmeter/launchd.log</string>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
