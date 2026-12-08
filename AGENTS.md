@@ -6,7 +6,7 @@
 
 ## 에이전트
 
-- 정의는 `.claude/agents/{에이전트 이름}.md`, `.claude/agents/worker/{에이전트 이름}.md`, `.claude/agents/common-reviewer/{에이전트 이름}.md` 중 하나에 있다.
+- 정의는 `.claude/agents/{에이전트 이름}.md`, `.claude/agents/worker/{에이전트 이름}.md`, `.claude/agents/common-reviewer/{에이전트 이름}.md`, `.claude/agents/article-manager/{에이전트 이름}.md` 중 하나에 있다.
 - 메인 에이전트는 구현, 디자인 확인, 자료 찾기, 웹 검색, 이슈 관리를 직접 하지 않고 worker 에이전트(coder, designer, finder, web-searcher, github-issue-manager)에게 맡긴다. 메인 에이전트가 직접 하는 일은 일 나누기와 결과 취합, 규칙 문서(`DESIGN.md`, `ARCHITECTURE.md`)의 결정, 커밋과 커밋 게이트 리뷰어 호출이다.
 - 규칙 문서를 실제로 고치는 일은 coder 가 메인 에이전트의 지시로 한다.
 - 디자인 규칙은 루트 `DESIGN.md` 에 있다.

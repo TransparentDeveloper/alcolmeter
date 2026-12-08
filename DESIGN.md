@@ -2,7 +2,7 @@
 
 이 문서가 alcolmeter 디자인 규칙의 단일 출처다. 화면, 컴포넌트, CSS, 글 레이아웃에 대한 판단은 이 문서를 근거로 한다. 여기 없는 판단은 "규칙 없음"으로 본다.
 
-일러스트 기준은 article-illustrator 가 관리한다(`.claude/agents/article-illustrator.md`).
+일러스트 기준은 article-illustrator 가 관리한다(`.claude/agents/article-manager/article-illustrator.md`).
 
 ## 표시 규칙
 
@@ -54,7 +54,7 @@
 ### 성격
 
 - **말투**: 정확하고, 차분하고, 친절하다. 설명하는 사람이지 파는 사람이 아니다.
-- **시각**: 따뜻한 종이 같은 바탕, 호박색 한 가지 강조, 단색 면으로 그린 평면 2D 일러스트(`.claude/agents/article-illustrator.md`). 화면 장식은 최소로 하고 그림이 분위기를 만든다.
+- **시각**: 따뜻한 종이 같은 바탕, 호박색 한 가지 강조, 단색 면으로 그린 평면 2D 일러스트(`.claude/agents/article-manager/article-illustrator.md`). 화면 장식은 최소로 하고 그림이 분위기를 만든다.
 
 ### 디자인 원칙
 
@@ -99,7 +99,7 @@
 하지 않는 것:
 - 글마다 다른 색, 다른 레이아웃, 다른 그림체를 쓰지 않는다.
 - 토큰을 거치지 않은 값을 CSS 에 직접 쓰지 않는다.
-- `article-illustrator.md` 의 기준을 먼저 고치지 않고 일러스트 스타일을 바꾸지 않는다(`.claude/agents/article-illustrator.md`).
+- `article-illustrator.md` 의 기준을 먼저 고치지 않고 일러스트 스타일을 바꾸지 않는다(`.claude/agents/article-manager/article-illustrator.md`).
 
 #### 5. 적게 만든다
 
@@ -190,7 +190,7 @@ SEED 의 구조를 따른다. 값에 이름을 주는 층과 의도에 이름을
 | `gray-800` | `#3B3632` | | | | |
 | `gray-900` | `#231F1C` | | | | |
 
-팔레트 전체가 UI 에 쓰이지는 않는다. amber 의 중간 단계는 일러스트 색 기준(`.claude/agents/article-illustrator.md`)의 기준점이다.
+팔레트 전체가 UI 에 쓰이지는 않는다. amber 의 중간 단계는 일러스트 색 기준(`.claude/agents/article-manager/article-illustrator.md`)의 기준점이다.
 
 #### 2층 역할 색
 
@@ -243,7 +243,7 @@ ColorSwatch(컴포넌트 절)의 원을 칠하는 값이다. 글이 말하는 �
 | 토큰 | 값 | 짝이 되는 글 속 색 이름 | 값의 출처 |
 | --- | --- | --- | --- |
 | `$color.swatch.pale-yellow` | `#F0D56B` | 연한 노란색 | 새 값. 형광 기 없는 밀짚 노랑 |
-| `$color.swatch.dark-brown` | `#5E360B` | 짙은 갈색 | 일러스트 대상 색 "고동"과 같은 값(`.claude/agents/article-illustrator.md`) |
+| `$color.swatch.dark-brown` | `#5E360B` | 짙은 갈색 | 일러스트 대상 색 "고동"과 같은 값(`.claude/agents/article-manager/article-illustrator.md`) |
 | `$color.swatch.black` | `#2A2521` | 검은색 | 일러스트 대상 색 "먹"과 같은 값. 순수한 검정은 쓰지 않는다 |
 
 규칙:
@@ -824,7 +824,7 @@ SiteFooter          ← 위 간격 section-gap
 - 심볼은 정사각 타일 위 원 3개("거품 3개")다. 리부트 전 마크(git `db9a7e2^:apps/web/static/favicon.svg`)를 다시 쓴다. **사용자 결정(2026-10-21)**
 - 도형(viewBox 0 0 32 32): 타일 32×32, 모서리 없음. 원 `cx11 cy13 r4.5`, `cx21 cy13 r3.5`, `cx16 cy22 r4`. 좌표와 크기는 원본 그대로이며, 픽셀 격자에 맞추려고 원 크기를 바꾸지 않는다. **사용자 결정(2026-10-21)**
 - 색: 바탕 병 초록 `#4A7A55`, 원 셋 모두 쌀 흰색 `#FBF8F1`(대비 4.71:1). **사용자 결정(2026-10-21)**
-- 심볼 색은 일러스트 팔레트(`.claude/agents/article-illustrator.md` 색)에서만 가져온다. 사이트 CSS 토큰(토큰 절)에 넣지 않고, 화면 CSS 가 이 값을 참조하지 않는다.
+- 심볼 색은 일러스트 팔레트(`.claude/agents/article-manager/article-illustrator.md` 색)에서만 가져온다. 사이트 CSS 토큰(토큰 절)에 넣지 않고, 화면 CSS 가 이 값을 참조하지 않는다.
 - 심볼에 글자(영문 표기 포함)를 넣지 않는다. 헤더 로고는 텍스트 워드마크(SiteHeader)를 그대로 쓰고, 페이지 안에 심볼을 두지 않는다. **사용자 결정(2026-10-21)**
 - 다크 모드 변형을 두지 않는다. 타일이 불투명해서 어떤 탭 바 위에서도 같게 보인다.
 - 파일: `favicon.svg`(원본), `favicon.ico`(16·32px), `apple-touch-icon.png`(180×180, 불투명, 모서리 없음). 홈 화면 아이콘 모서리는 OS 가 깎는다.
@@ -844,5 +844,5 @@ SiteFooter          ← 위 간격 section-gap
 - 커버 하나로 커버, 카드, OG 를 모두 만든다. 글마다 썸네일을 따로 만들지 않는다.
 - 커버 안전 영역(사용자 결정): OG 는 16:9 에서 위아래를 약 3.5% 씩 잘라낸다. 그래서 커버의 안전 영역은 위아래 가장자리 5%, 좌우 가장자리 8% 다. 주 대상을 이 안쪽에 둔다. 본문 그림(`content`, `square`)은 잘리지 않으므로 안전 영역 규칙이 없다.
 - 원본 최소 가로는 화면 표시 폭 중 가장 큰 폭의 2배(고해상도 화면)다. 커버는 상세에서 640px 이지만 목록 feature 카드에서 1184px 까지 커지므로 2400px 이다.
-- 화면에 나가는 파일은 AVIF 또는 WebP, 크기에 맞는 여러 폭(`srcset`)으로 만든다. 무게 기준: 2400px 커버 250KB 이하, 1280px 본문 그림 150KB 이하. 넘으면 인코딩 품질을 낮추고, 그래도 넘으면 도형 수를 줄여 다시 만든다(`.claude/agents/article-illustrator.md`).
+- 화면에 나가는 파일은 AVIF 또는 WebP, 크기에 맞는 여러 폭(`srcset`)으로 만든다. 무게 기준: 2400px 커버 250KB 이하, 1280px 본문 그림 150KB 이하. 넘으면 인코딩 품질을 낮추고, 그래도 넘으면 도형 수를 줄여 다시 만든다(`.claude/agents/article-manager/article-illustrator.md`).
 - 모든 이미지에 `width`/`height`(또는 비율)를 지정해 레이아웃 이동을 막는다.
