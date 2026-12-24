@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350">
+<defs>
+<clipPath id="g1"><path transform="translate(530 675)" d="M0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></clipPath>
+<clipPath id="g2"><path transform="translate(1200 675)" d="M0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></clipPath>
+<clipPath id="c2"><path transform="translate(1200 675) scale(0.84)" d="M0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></clipPath>
+<clipPath id="g3"><path transform="translate(1870 675)" d="M0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></clipPath>
+<clipPath id="c3"><path transform="translate(1870 675) scale(0.58)" d="M0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></clipPath>
+</defs>
+<rect width="2400" height="1350" fill="#E3E8DC"/>
+<path transform="translate(530 675)" fill="#B8711A" d="M-192 224C-235 300 -150 390 -97 362L-60 250Z"/>
+<g clip-path="url(#g1)"><rect width="2400" height="1350" fill="#E3AA58"/><path transform="translate(449 594)" fill-rule="evenodd" fill="#B8711A" d="M-5000 -5000H5000V5000H-5000ZM0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></g>
+<g clip-path="url(#g2)"><rect width="2400" height="1350" fill="#E3AA58"/><path transform="translate(1119 594)" fill-rule="evenodd" fill="#B8711A" d="M-5000 -5000H5000V5000H-5000ZM0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></g>
+<g clip-path="url(#c2)"><rect width="2400" height="1350" fill="#FBF8F1"/><path transform="translate(1132 607) scale(0.84)" fill-rule="evenodd" fill="#E4DCCB" d="M-5000 -5000H5000V5000H-5000ZM0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></g>
+<g clip-path="url(#g3)"><rect width="2400" height="1350" fill="#E3AA58"/><path transform="translate(1789 594)" fill-rule="evenodd" fill="#B8711A" d="M-5000 -5000H5000V5000H-5000ZM0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></g>
+<g clip-path="url(#c3)"><rect width="2400" height="1350" fill="#FBF8F1"/><path transform="translate(1823 628) scale(0.58)" fill-rule="evenodd" fill="#E4DCCB" d="M-5000 -5000H5000V5000H-5000ZM0 -450C150 -450 270 -270 270 -20C270 260 160 450 20 450C-45 450 -80 425 -95 370C-112 305 -140 265 -190 225C-245 180 -270 90 -270 -10C-270 -270 -150 -450 0 -450Z"/></g>
+</svg>
