@@ -21,7 +21,14 @@ const message = '콘텐츠 준비 중입니다';
       <p>{message}</p>
       <section class="otata">
         <script is:inline src="https://play.otata.app/embed/v1.js" async></script>
-        <otata-challenge campaign-id="ca74a8d6-7b50-4366-9c6f-2d2e0516b404" token=""></otata-challenge>
+        <otata-challenge campaign-id="ca74a8d6-7b50-4366-9c6f-2d2e0516b404"></otata-challenge>
+        <script is:inline>
+          fetch('/api/otata-token', { cache: 'no-store' })
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              if (data?.token) document.querySelector('otata-challenge')?.setAttribute('token', data.token);
+            });
+        </script>
       </section>
     </main>
   </body>

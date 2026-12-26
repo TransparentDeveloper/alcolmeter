@@ -3,7 +3,7 @@
   "framework": "astro",
   "buildCommand": "pnpm -F @alcolmeter/articles build",
   "outputDirectory": "apps/articles/dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/articles" }],
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/articles" }],
   "headers": [
     {
       "source": "/(.*)",
