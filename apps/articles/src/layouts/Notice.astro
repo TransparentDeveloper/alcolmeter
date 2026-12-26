@@ -1,0 +1,39 @@
+---
+import '@alcolmeter/ds/styles.css';
+import { withContentHash } from '../lib/public-asset';
+
+const message = '콘텐츠 준비 중입니다';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>alcolmeter</title>
+    <link rel="icon" href={withContentHash('/favicon.ico')} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={withContentHash('/favicon.svg')} />
+  </head>
+  <body>
+    <main>
+      <p>{message}</p>
+    </main>
+  </body>
+</html>
+
+<style>
+  main {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-inline: var(--am-dimension-gutter);
+  }
+
+  p {
+    font-size: var(--am-font-size-t3);
+    font-weight: var(--am-font-weight-medium);
+    color: var(--am-color-fg-neutral);
+  }
+</style>

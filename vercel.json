@@ -3,5 +3,5 @@
   "framework": "astro",
   "buildCommand": "pnpm -F @alcolmeter/articles build",
   "outputDirectory": "apps/articles/dist",
-  "redirects": [{ "source": "/", "destination": "/articles", "statusCode": 302 }]
+  "rewrites": [{ "source": "/(.*)", "destination": "/articles" }]
 }

@@ -1,4 +1,0 @@
-{
-  "paths": ["**/*.{md,mdx}"],
-  "exclude": ["apps/*/src/content/posts/**"]
-}
